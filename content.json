@@ -1,0 +1,136 @@
+{
+    "site": {
+        "name": "Misty Valley Farmstay",
+        "tagline": "Your peaceful retreat in New Zealand's Waikato region"
+    },
+    "hero": {
+        "title": "Escape to the Heart of New Zealand",
+        "subtitle": "Experience authentic farm life in Otorohanga. Cozy cabin, friendly animals, and breathtaking misty mornings await you.",
+        "image": "images/panoramic-view.png"
+    },
+    "hosts": {
+        "title": "Kia Ora & Welcome Home",
+        "message": "There's something magical about waking up to misty hills and the gentle sounds of the valley. We built this place to share that magic with you. Whether you're sipping morning tea on the deck, making friends with our highland cattle, or simply breathing in the fresh country air — we want you to feel at home here. Our door is always open, the kettle is always on, and we can't wait to welcome you to our little corner of New Zealand.",
+        "names": "Brett & Irma",
+        "role": "Your Hosts",
+        "photo": "images/hosts-brett-irma.png"
+    },
+    "about": {
+        "title": "Rustic Charm meets Modern Comfort",
+        "description": "A steep winding gravel road takes you to breathtaking heights with exquisite views over Waitomo Valley. You'll find your own private 30sqm tiny home that is well appointed with a full kitchen. There is a deck to relax and enjoy the stunning views. The resident Highland cattle, chickens, dogs and cats are friendly and add to the experience. The property is fully off grid with solar power & fresh rainwater.",
+        "image": "images/cabin.png",
+        "amenities": [
+            {
+                "icon": "pets",
+                "text": "Pet Friendly"
+            },
+            {
+                "icon": "wifi",
+                "text": "Free Wi-Fi"
+            },
+            {
+                "icon": "local_parking",
+                "text": "Free Parking"
+            },
+            {
+                "icon": "kitchen",
+                "text": "Full Kitchen"
+            }
+        ]
+    },
+    "features": [
+        {
+            "icon": "bed",
+            "title": "Comfy Sleeping",
+            "description": "Plush bedding and quiet surroundings."
+        },
+        {
+            "icon": "terrain",
+            "title": "Scenic Views",
+            "description": "Panoramic views of the New Zealand countryside."
+        },
+        {
+            "icon": "diversity_1",
+            "title": "Family Friendly",
+            "description": "Space for the kids to run around safely."
+        },
+        {
+            "icon": "location_on",
+            "title": "Prime Location",
+            "description": "Just 7.4km (8 min drive) to Waitomo Caves."
+        }
+    ],
+    "gallery": [
+        {
+            "type": "Accommodation",
+            "title": "The Cabin",
+            "description": "Modern cabin with spacious wooden deck overlooking the valley.",
+            "image": "images/cabin.png"
+        },
+        {
+            "type": "Scenery",
+            "title": "Rolling Hills",
+            "description": "Breathtaking views of the Waitomo Valley.",
+            "image": "images/rolling-hills.jpg"
+        },
+        {
+            "type": "Farm Animals",
+            "title": "Highland Cattle",
+            "description": "Meet our fluffy highland cattle - they love visitors!",
+            "image": "images/highland-cattle.jpg"
+        },
+        {
+            "type": "Scenery",
+            "title": "Panoramic Views",
+            "description": "Endless green hills under blue skies.",
+            "image": "images/panoramic-view.png"
+        },
+        {
+            "type": "Scenery",
+            "title": "Deer in the Valley",
+            "description": "Wildlife roaming freely on the property.",
+            "image": "images/deer-valley.png"
+        }
+    ],
+    "landmarks": [
+        {
+            "title": "Waitomo Glowworm Caves",
+            "distance": "7.4 km",
+            "description": "World-famous caves with magical glowworm displays. A must-see New Zealand experience.",
+            "image": "images/waitomo-caves.png",
+            "link": "https://www.waitomo.com/glowworms-and-caves/waitomo-glowworm-caves"
+        },
+        {
+            "title": "Ruakuri Cave",
+            "distance": "5.8 km",
+            "description": "Stunning underground cave system with dramatic limestone formations.",
+            "image": "images/ruakuri-cave.jpg",
+            "link": "https://www.waitomo.com/glowworms-and-caves/ruakuri-cave"
+        },
+        {
+            "title": "Woodlyn Park",
+            "distance": "4.9 km",
+            "description": "Unique accommodation and entertainment park with hobbit holes and more.",
+            "image": "images/woodlyn-park.jpg",
+            "link": "https://www.woodlynpark.co.nz/"
+        },
+        {
+            "title": "Otorohanga Kiwi House",
+            "distance": "12 km",
+            "description": "Get up close with New Zealand's iconic kiwi birds and native wildlife.",
+            "image": "images/kiwi-house.jpg",
+            "link": "https://www.kiwihouse.org.nz/"
+        }
+    ],
+    "contact": {
+        "address": "597A Waitomo Valley Road, Otorohanga 3977, New Zealand",
+        "phone": "+64 22 033 2191",
+        "email": "hello@mistyvalleyfarmstay.co.nz",
+        "bookingUrl": "https://www.airbnb.com/rooms/your-listing-id",
+        "mapImage": "images/panoramic-view.png"
+    },
+    "social": {
+        "facebook": "https://facebook.com/mistyvalleyfarmstay",
+        "instagram": "https://instagram.com/mistyvalleyfarmstay"
+    }
+}

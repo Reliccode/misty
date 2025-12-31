@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Misty Valley Farmstay - New Zealand</title>
+    <meta name="description"
+        content="Experience authentic farm life in Otorohanga, New Zealand. Cozy cabin, friendly animals, and breathtaking misty mornings await you at Misty Valley Farmstay." />
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
+
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            /* Vibrant New Zealand Landscape Palette */
+            --color-primary: #3D7C47;
+            --color-primary-light: #5A9E65;
+            --color-primary-dark: #2B5A33;
+            --color-accent: #4A90B8;
+            --color-accent-light: #87CEEB;
+            --color-warm: #8B6F4A;
+            --color-cream: #FAFBF7;
+            --color-stone: #E5E8E0;
+            --color-charcoal: #2C3E2F;
+            --color-muted: #5A6B5C;
+            --color-highland: #C4A574;
+            --color-earth: #8B5E3C;
+
+            /* Typography */
+            --font-display: 'Lora', Georgia, serif;
+            --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+
+            /* Spacing */
+            --section-padding: 80px;
+            --container-max: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-cream);
+            color: var(--color-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           LAYOUT UTILITIES
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 600;
+            color: var(--color-charcoal);
+            line-height: 1.2;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--color-charcoal);
+        }
+
+        .nav-logo-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: -10px 0;
+        }
+
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-charcoal);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-cta {
+            background: var(--color-primary) !important;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .nav-cta:hover {
+            background: var(--color-primary-dark) !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--color-charcoal);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: var(--color-cream);
+            padding: 20px;
+            flex-direction: column;
+            gap: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--color-charcoal);
+            font-weight: 500;
+            font-size: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-stone);
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-charcoal);
+            border: 2px solid var(--color-charcoal);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-charcoal);
+            color: white;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-charcoal) 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(44, 62, 47, 0.3), rgba(44, 62, 47, 0.5));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-accent-light);
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            border: 2px solid var(--color-accent-light);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero .btn-outline {
+            border-color: white;
+            color: white;
+        }
+
+        .hero .btn-outline:hover {
+            background: white;
+            color: var(--color-charcoal);
+        }
+
+        /* Wave divider */
+        .wave-divider {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 10;
+        }
+
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 80px;
+        }
+
+        .wave-divider .shape-fill {
+            fill: var(--color-cream);
+        }
+
+        /* ============================================
+           HOSTS SECTION (A Note From Your Hosts)
+           ============================================ */
+        .hosts {
+            padding: var(--section-padding) 0;
+            background: linear-gradient(180deg, var(--color-cream) 0%, #f0f4ed 100%);
+            position: relative;
+        }
+
+        .hosts-card {
+            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #fafdfb 100%);
+            border-radius: 32px;
+            padding: 64px 56px;
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.02),
+                0 12px 24px rgba(0, 0, 0, 0.04),
+                0 24px 48px rgba(61, 124, 71, 0.08);
+            max-width: 880px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .hosts-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg,
+                    var(--color-primary) 0%,
+                    var(--color-primary-light) 50%,
+                    var(--color-accent) 100%);
+        }
+
+        /* Decorative fern pattern */
+        .hosts-card::after {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+            opacity: 0.04;
+            border-radius: 50%;
+        }
+
+        .hosts-greeting {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hosts-greeting-maori {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -1px;
+            margin-bottom: 4px;
+        }
+
+        .hosts-greeting-english {
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-muted);
+        }
+
+        .hosts-message-wrapper {
+            position: relative;
+            padding: 24px 0;
+        }
+
+        .quote-mark {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 120px;
+            line-height: 1;
+            color: var(--color-primary);
+            opacity: 0.12;
+            position: absolute;
+            user-select: none;
+        }
+
+        .quote-mark.open {
+            top: -20px;
+            left: -10px;
+        }
+
+        .quote-mark.close {
+            bottom: -60px;
+            right: -10px;
+        }
+
+        .hosts-message {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.9;
+            color: var(--color-charcoal);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hosts-signature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(61, 124, 71, 0.15);
+        }
+
+        .hosts-photo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .hosts-info {
+            text-align: left;
+        }
+
+        .hosts-names {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-charcoal);
+            margin-bottom: 2px;
+        }
+
+        .hosts-role {
+            font-size: 13px;
+            color: var(--color-primary);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 700px) {
+            .hosts-card {
+                padding: 40px 28px;
+                border-radius: 24px;
+            }
+
+            .hosts-greeting-maori {
+                font-size: 32px;
+            }
+
+            .hosts-message {
+                font-size: 17px;
+                padding: 0;
+            }
+
+            .quote-mark {
+                font-size: 80px;
+            }
+
+            .quote-mark.open {
+                left: 0;
+            }
+
+            .quote-mark.close {
+                right: 0;
+            }
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            padding: var(--section-padding) 0;
+            background: var(--color-stone);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        /* Image Carousel */
+        .image-carousel {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 16px;
+        }
+
+        .carousel-btn.next {
+            right: 16px;
+        }
+
+        .carousel-btn .material-icons {
+            font-size: 24px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .carousel-dot:hover {
+            background: white;
+        }
+
+        .about-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-muted);
+            margin-bottom: 24px;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .amenity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .amenity .material-icons {
+            color: var(--color-primary);
+            font-size: 24px;
+        }
+
+        .amenity span:not(.material-icons) {
+            font-weight: 500;
+            color: var(--color-charcoal);
+        }
+
+        /* Features */
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 900px) {
+            .features-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .features-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-card .material-icons {
+            font-size: 36px;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--color-muted);
+        }
+
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery {
+            padding: var(--section-padding) 0;
+            background: var(--color-cream);
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .gallery-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--color-stone);
+            background: white;
+            border-radius: 100px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-family: var(--font-display);
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        /* ============================================
+           LANDMARKS SECTION (Nearby Attractions)
+           ============================================ */
+        .landmarks {
+            padding: var(--section-padding) 0;
+            background: var(--color-stone);
+        }
+
+        .landmarks-header {
+            margin-bottom: 48px;
+        }
+
+        .landmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1000px) {
+            .landmarks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .landmarks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .landmark-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .landmark-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .landmark-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .landmark-card-content {
+            padding: 20px;
+        }
+
+        .landmark-card-content h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: var(--color-charcoal);
+            margin-bottom: 4px;
+        }
+
+        .landmark-distance {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .landmark-distance .material-icons {
+            font-size: 16px;
+        }
+
+        .landmark-card-content p {
+            font-size: 14px;
+            color: var(--color-muted);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .landmark-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .landmark-link:hover {
+            text-decoration: underline;
+        }
+
+        .landmark-link .material-icons {
+            font-size: 16px;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact {
+            padding: var(--section-padding) 0;
+            background: var(--color-cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info h2 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item .material-icons {
+            color: var(--color-primary);
+            font-size: 24px;
+            margin-top: 2px;
+        }
+
+        .contact-item a {
+            color: var(--color-charcoal);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .contact-map {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .contact-map img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .map-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: white;
+            color: var(--color-charcoal);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .map-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .map-btn .material-icons {
+            font-size: 20px;
+        }
+
+        /* Booking Options */
+        .booking-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-stone);
+        }
+
+        .booking-title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-charcoal);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .booking-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .booking-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .booking-btn.direct {
+            background: var(--color-primary);
+            color: white;
+            grid-column: span 2;
+        }
+
+        @media (max-width: 500px) {
+            .booking-btn.direct {
+                grid-column: span 1;
+            }
+        }
+
+        .booking-btn.direct:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .booking-btn.airbnb {
+            background: #FF5A5F;
+            color: white;
+        }
+
+        .booking-btn.airbnb:hover {
+            background: #e04e52;
+        }
+
+        .booking-btn.booking {
+            background: #003580;
+            color: white;
+        }
+
+        .booking-btn.booking:hover {
+            background: #002a66;
+        }
+
+        .booking-btn.agoda {
+            background: #5C2D91;
+            color: white;
+        }
+
+        .booking-btn.agoda:hover {
+            background: #4a2475;
+        }
+
+        .booking-btn.nzhotels {
+            background: var(--color-charcoal);
+            color: white;
+        }
+
+        .booking-btn.nzhotels:hover {
+            background: #1a2b1d;
+        }
+
+        .booking-btn i {
+            font-size: 16px;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--color-charcoal);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 16px 0;
+            line-height: 1.7;
+        }
+
+        .lgbtq-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1, #5f27cd);
+            background-size: 200% 200%;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* ============================================
+           BACK TO TOP BUTTON
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="nav-logo">
+                <img src="images/logo.png" alt="Misty Valley Farmstay Logo" class="nav-logo-img" />
+                <span>Misty Valley</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#landmarks">Nearby</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="nav-cta">Book Now</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#landmarks">Nearby</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Book Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">Waitomo Valley, New Zealand</p>
+                <h1 class="hero-title" id="heroTitle">Escape to the Heart of New Zealand</h1>
+                <p class="hero-subtitle" id="heroSubtitle">Experience authentic farm life in Otorohanga. Cozy cabin,
+                    friendly animals, and breathtaking misty mornings await you.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <span class="material-icons">calendar_month</span>
+                        Check Availability
+                    </a>
+                    <a href="#landmarks" class="btn btn-outline">
+                        Explore Nearby
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,0 C280,100 720,100 1440,0 L1440,100 L0,100 Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Hosts Section (A Note From Your Hosts) -->
+    <section class="hosts" id="hosts">
+        <div class="container">
+            <div class="hosts-card">
+                <!-- Greeting -->
+                <div class="hosts-greeting">
+                    <h2 class="hosts-greeting-maori">Kia Ora</h2>
+                    <p class="hosts-greeting-english">Welcome to Our Home</p>
+                </div>
+
+                <!-- Message with quotation marks -->
+                <div class="hosts-message-wrapper">
+                    <span class="quote-mark open">"</span>
+                    <p class="hosts-message" id="hostsMessage">
+                        There's something magical about waking up to misty hills and the gentle sounds of the valley. We
+                        built this place to share that magic with you. Whether you're sipping morning tea on the deck,
+                        making friends with our highland cattle, or simply breathing in the fresh country air — we want
+                        you to feel at home here. Our door is always open, the kettle is always on, and we can't wait to
+                        welcome you to our little corner of New Zealand.
+                    </p>
+                    <span class="quote-mark close">"</span>
+                </div>
+
+                <!-- Signature -->
+                <div class="hosts-signature">
+                    <img src="images/hosts-brett-irma.png" alt="Brett & Irma" class="hosts-photo" id="hostsPhoto" />
+                    <div class="hosts-info">
+                        <h3 class="hosts-names" id="hostsNames">Brett & Irma</h3>
+                        <p class="hosts-role" id="hostsRole">Your Hosts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="image-carousel" id="aboutCarousel">
+                        <div class="carousel-container">
+                            <div class="carousel-slide active">
+                                <img src="images/cabin.png" alt="The Cabin - Exterior" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/cabin-kitchen.png" alt="The Cabin - Kitchen" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/cabin-living.png" alt="The Cabin - Living Area" />
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/cabin-view.png" alt="The Cabin - View from Kitchen" />
+                            </div>
+                        </div>
+                        <button class="carousel-btn prev" onclick="changeSlide(-1)">
+                            <span class="material-icons">chevron_left</span>
+                        </button>
+                        <button class="carousel-btn next" onclick="changeSlide(1)">
+                            <span class="material-icons">chevron_right</span>
+                        </button>
+                        <div class="carousel-dots">
+                            <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+                            <button class="carousel-dot" onclick="goToSlide(1)"></button>
+                            <button class="carousel-dot" onclick="goToSlide(2)"></button>
+                            <button class="carousel-dot" onclick="goToSlide(3)"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="section-label">Our Retreat</p>
+                    <h2 class="section-title" id="aboutTitle">Rustic Charm meets Modern Comfort</h2>
+                    <p id="aboutDescription">A steep winding gravel road takes you to breathtaking heights with
+                        exquisite views over Waitomo Valley. You'll find your own private 30sqm tiny home that is well
+                        appointed with a full kitchen. There is a deck to relax and enjoy the stunning views. The
+                        resident Highland cattle, chickens, dogs and cats are friendly and add to the experience. The
+                        property is fully off grid with solar power & fresh rainwater.</p>
+                    <div class="amenities-grid" id="amenitiesGrid">
+                        <!-- Amenities injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-row" id="featuresRow">
+                <!-- Features injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <div>
+                    <p class="section-label">Photo Gallery</p>
+                    <h2 class="section-title">Explore the Property</h2>
+                </div>
+                <div class="gallery-filters" id="galleryFilters">
+                    <!-- Filters injected by JS -->
+                </div>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Landmarks Section -->
+    <section class="landmarks" id="landmarks">
+        <div class="container">
+            <div class="landmarks-header">
+                <p class="section-label">Explore the Area</p>
+                <h2 class="section-title">Nearby Attractions</h2>
+            </div>
+            <div class="landmarks-grid" id="landmarksGrid">
+                <!-- Landmarks injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Ready to Visit?</h2>
+                    <div class="contact-item">
+                        <span class="material-icons">location_on</span>
+                        <div>
+                            <strong>Address</strong><br />
+                            <span id="contactAddress">597A Waitomo Valley Road, Otorohanga 3977, New Zealand</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="material-icons">phone</span>
+                        <div>
+                            <strong>Phone</strong><br />
+                            <a href="tel:+6422033291" id="contactPhone">+64 22 033 2191</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="material-icons">email</span>
+                        <div>
+                            <strong>Email</strong><br />
+                            <a href="mailto:hello@mistyvalleyfarmstay.co.nz"
+                                id="contactEmail">hello@mistyvalleyfarmstay.co.nz</a>
+                        </div>
+                    </div>
+
+                    <!-- Booking Options -->
+                    <div class="booking-section">
+                        <h3 class="booking-title">Book Your Stay</h3>
+                        <div class="booking-grid">
+                            <a href="mailto:hello@mistyvalleyfarmstay.co.nz?subject=Booking Inquiry"
+                                class="booking-btn direct">
+                                <span class="material-icons">mail</span>
+                                Book Direct
+                            </a>
+                            <a href="https://www.airbnb.com/" target="_blank" class="booking-btn airbnb">
+                                <i class="fab fa-airbnb"></i>
+                                Airbnb
+                            </a>
+                            <a href="https://www.booking.com/hotel/nz/misty-valley-hilltop-farmstay.html"
+                                target="_blank" class="booking-btn booking">
+                                <span class="material-icons">hotel</span>
+                                Booking.com
+                            </a>
+                            <a href="https://www.agoda.com/misty-valley-hilltop-farmstay/hotel/hangatiki-nz.html?cid=1844104&ds=zQMezs9ZAHDF5hwA"
+                                target="_blank" class="booking-btn agoda">
+                                <span class="material-icons">apartment</span>
+                                Agoda
+                            </a>
+                            <a href="https://hotel-169.northislandnz.net/en/" target="_blank"
+                                class="booking-btn nzhotels">
+                                <span class="material-icons">landscape</span>
+                                North Island Hotels
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <img src="images/panoramic-view.png" alt="Location" id="contactMapImage" />
+                    <div class="map-overlay">
+                        <a href="https://www.google.com/maps/search/?api=1&query=597A+Waitomo+Valley+Road+Otorohanga+New+Zealand"
+                            target="_blank" class="map-btn">
+                            <span class="material-icons">directions</span>
+                            View on Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 style="font-family: var(--font-display); font-size: 24px;">Misty Valley Farmstay</h3>
+                    <p>Your peaceful retreat in New Zealand's Waikato region. Escape the city and reconnect with nature.
+                    </p>
+                    <div class="lgbtq-badge">
+                        <i class="fas fa-heart"></i>
+                        LGBTQ+ Friendly
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#landmarks">Nearby</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+6422033291">+64 22 033 2191</a></li>
+                        <li><a href="mailto:hello@mistyvalleyfarmstay.co.nz">Email Us</a></li>
+                        <li>Otorohanga, NZ</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com/mistyvalleyfarmstay" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/mistyvalleyfarmstay" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Misty Valley Farmstay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <span class="material-icons">keyboard_arrow_up</span>
+    </button>
+
+    <script>
+        // Site content loaded from JSON
+        let siteContent = null;
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('.material-icons');
+            icon.textContent = mobileMenu.classList.contains('active') ? 'close' : 'menu';
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('.material-icons').textContent = 'menu';
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Gallery filter functionality
+        function renderGallery(filter) {
+            const galleryGrid = document.getElementById('galleryGrid');
+            const items = filter === 'All'
+                ? siteContent.gallery
+                : siteContent.gallery.filter(item => item.type === filter);
+
+            galleryGrid.innerHTML = items.map(item => `
+                <div class="gallery-item">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy"/>
+                    <div class="gallery-overlay">
+                        <h4>${item.title}</h4>
+                        <p>${item.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load and render content
+        async function loadContent() {
+            try {
+                const response = await fetch('content.json');
+                siteContent = await response.json();
+                renderContent();
+            } catch (error) {
+                console.error('Error loading content:', error);
+            }
+        }
+
+        function renderContent() {
+            // Hero
+            document.getElementById('heroBg').style.backgroundImage = `url(${siteContent.hero.image})`;
+            document.getElementById('heroTitle').textContent = siteContent.hero.title;
+            document.getElementById('heroSubtitle').textContent = siteContent.hero.subtitle;
+
+            // Hosts
+            document.getElementById('hostsPhoto').src = siteContent.hosts.photo;
+            document.getElementById('hostsNames').textContent = siteContent.hosts.names;
+            document.getElementById('hostsRole').textContent = siteContent.hosts.role;
+            document.getElementById('hostsMessage').textContent = siteContent.hosts.message;
+
+            // About
+            document.getElementById('aboutTitle').textContent = siteContent.about.title;
+            document.getElementById('aboutDescription').textContent = siteContent.about.description;
+
+            // Amenities
+            const amenitiesGrid = document.getElementById('amenitiesGrid');
+            amenitiesGrid.innerHTML = siteContent.about.amenities.map(a => `
+                <div class="amenity">
+                    <span class="material-icons">${a.icon}</span>
+                    <span>${a.text}</span>
+                </div>
+            `).join('');
+
+            // Features
+            const featuresRow = document.getElementById('featuresRow');
+            featuresRow.innerHTML = siteContent.features.map(f => `
+                <div class="feature-card">
+                    <span class="material-icons">${f.icon}</span>
+                    <h4>${f.title}</h4>
+                    <p>${f.description}</p>
+                </div>
+            `).join('');
+
+            // Gallery filters
+            const types = ['All', ...new Set(siteContent.gallery.map(item => item.type))];
+            const galleryFilters = document.getElementById('galleryFilters');
+            galleryFilters.innerHTML = types.map((type, i) => `
+                <button class="filter-btn ${i === 0 ? 'active' : ''}" data-filter="${type}">${type}</button>
+            `).join('');
+
+            galleryFilters.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    galleryFilters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderGallery(btn.dataset.filter);
+                });
+            });
+
+            // Gallery
+            renderGallery('All');
+
+            // Landmarks
+            const landmarksGrid = document.getElementById('landmarksGrid');
+            landmarksGrid.innerHTML = siteContent.landmarks.map(landmark => `
+                <div class="landmark-card">
+                    <img src="${landmark.image}" alt="${landmark.title}" loading="lazy"/>
+                    <div class="landmark-card-content">
+                        <h3>${landmark.title}</h3>
+                        <div class="landmark-distance">
+                            <span class="material-icons">directions_car</span>
+                            ${landmark.distance}
+                        </div>
+                        <p>${landmark.description}</p>
+                        <a href="${landmark.link}" target="_blank" rel="noopener" class="landmark-link">
+                            Learn more <span class="material-icons">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Contact
+            document.getElementById('contactAddress').textContent = siteContent.contact.address;
+            document.getElementById('contactPhone').textContent = siteContent.contact.phone;
+            document.getElementById('contactPhone').href = 'tel:' + siteContent.contact.phone.replace(/\s/g, '');
+            document.getElementById('contactEmail').textContent = siteContent.contact.email;
+            document.getElementById('contactEmail').href = 'mailto:' + siteContent.contact.email;
+            document.getElementById('contactMapImage').src = siteContent.contact.mapImage;
+        }
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Initialize
+        loadContent();
+    </script>
+</body>
+
+</html>
